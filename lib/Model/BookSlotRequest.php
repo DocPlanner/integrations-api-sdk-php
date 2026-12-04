@@ -578,7 +578,7 @@ self::ACTED_BY_FACILITY,        ];
     /**
      * Sets no_show_protection
      *
-     * @param bool $no_show_protection Send `true` when the practice asks the patient to pay by a deadline. Optional; send a JSON boolean. Applies to a booking stated as `acted_by` `facility`, for a visit that starts more than 48 hours after booking, at a practice that takes online payments for the booking; in every other case the value is ignored. The deadline is 5 days before the visit when the visit is a week or more away, and 24 hours after booking otherwise. A booking not paid by the deadline is canceled. While the payment is owed, the response and later reads carry `payment_url`. Show it to the patient.
+     * @param bool $no_show_protection Send `true` when the practice asks the patient to pay by a deadline. Optional; send a JSON boolean. Send `acted_by` with every request that sends `true`: a request without it can be rejected with HTTP 400. Applies to a booking stated as `acted_by` `facility`, for a visit that starts more than 48 hours after booking, at a practice that takes online payments for the booking; in every other case the value is ignored. The deadline is 5 days before the visit when the visit is a week or more away, and 24 hours after booking otherwise. A booking not paid by the deadline is canceled. While the payment is owed, the response and later reads carry `payment_url`. Show it to the patient.
      *
      * @return $this
      */
